@@ -214,3 +214,32 @@ body {
 @keyframes blink {
   50% { opacity: 0; }
 }
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .page::before {
+    animation: none !important;
+  }
+  .cursor {
+    animation: none !important;
+  }
+  .fade-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .skill-chip,
+  .contact-btn,
+  .theme-toggle {
+    transition: none !important;
+  }
+  .theme-toggle:hover {
+    transform: none !important;
+  }
+  .skill-chip:hover {
+    transform: none !important;
+  }
+  .contact-btn:hover {
+    transform: none !important;
+  }
+}

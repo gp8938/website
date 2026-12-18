@@ -8,7 +8,21 @@ import Certifications from './components/Certifications';
 
 function useTypingEffect(text, speed = 50) {
   const [displayed, setDisplayed] = useState('');
+  const prefersReducedMotion = useRef(false);
+
   useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    prefersReducedMotion.current = mediaQuery.matches;
+    const handler = (e) => { prefersReducedMotion.current = e.matches; };
+    mediaQuery.addEventListener('change', handler);
+    return () => mediaQuery.removeEventListener('change', handler);
+  }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion.current) {
+      setDisplayed(text);
+      return;
+    }
     let i = 0;
     setDisplayed('');
     const timer = setInterval(() => {
@@ -21,6 +35,7 @@ function useTypingEffect(text, speed = 50) {
     }, speed);
     return () => clearInterval(timer);
   }, [text, speed]);
+
   return displayed;
 }
 
