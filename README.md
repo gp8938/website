@@ -28,8 +28,8 @@ This project uses React, Webpack, and Babel for a modern development experience.
 
 All of your personal info lives in **one file**: [`src/data/profile.js`](src/data/profile.js)
 
-Open it and look for the `// TODO` comments — paste in your real bio, skills,
-experience, and education there (you can copy text straight from your LinkedIn
+Open it and replace the example content with your real bio, skills,
+experience, and education (you can copy text straight from your LinkedIn
 profile). The site updates automatically when you save.
 
 To use your own photo: drop an image into the `public/` folder (e.g. `me.jpg`)
