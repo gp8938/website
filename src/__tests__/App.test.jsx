@@ -8,6 +8,17 @@ describe('App', () => {
   beforeEach(() => {
     localStorage.clear();
     document.documentElement.removeAttribute('data-theme');
+    // Reset matchMedia mock
+    window.matchMedia = jest.fn().mockImplementation((query) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: jest.fn(),
+      removeListener: jest.fn(),
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn(),
+      dispatchEvent: jest.fn(),
+    }));
   });
 
   test('renders the profile name and key sections', () => {
@@ -53,5 +64,60 @@ describe('App', () => {
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
     await user.click(button);
     expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+  });
+
+  test('persists theme preference to localStorage', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const button = screen.getByRole('button', { name: /toggle theme/i });
+    await user.click(button);
+    expect(localStorage.getItem('theme')).toBe('light');
+
+    // Re-render and verify theme is restored
+    const { unmount } = render(<App />);
+    unmount();
+    render(<App />);
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+  });
+
+  test('completes typing effect instantly when prefers-reduced-motion is set', () => {
+    // Mock matchMedia to return matches: true
+    window.matchMedia = jest.fn().mockImplementation((query) => ({
+      matches: query === '(prefers-reduced-motion: reduce)',
+      media: query,
+      onchange: null,
+      addListener: jest.fn(),
+      removeListener: jest.fn(),
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn(),
+      dispatchEvent: jest.fn(),
+    }));
+
+    render(<App />);
+
+    // The full tagline should be displayed immediately (no typing animation)
+    expect(screen.getByText(profile.tagline)).toBeInTheDocument();
+  });
+
+  test('applies fade-in visible class immediately when prefers-reduced-motion is set', () => {
+    window.matchMedia = jest.fn().mockImplementation((query) => ({
+      matches: query === '(prefers-reduced-motion: reduce)',
+      media: query,
+      onchange: null,
+      addListener: jest.fn(),
+      removeListener: jest.fn(),
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn(),
+      dispatchEvent: jest.fn(),
+    }));
+
+    render(<App />);
+
+    // All fade-in wrappers should be immediately visible (no animation)
+    const fadeInElements = document.querySelectorAll('.fade-in');
+    expect(fadeInElements.length).toBeGreaterThan(0);
+    fadeInElements.forEach((el) => expect(el).toHaveClass('visible'));
+    expect(screen.getByRole('heading', { level: 2, name: 'Skills' })).toBeInTheDocument();
   });
 });

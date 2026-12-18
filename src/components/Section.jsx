@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import './Section.css';
 
 /**
@@ -6,9 +6,10 @@ import './Section.css';
  * Usage: <Section title="About Me">...content...</Section>
  */
 function Section({ title, children }) {
+  const titleId = useId();
   return (
-    <section className="section">
-      <h2 className="section-title">{title}</h2>
+    <section className="section" aria-labelledby={titleId}>
+      <h2 className="section-title" id={titleId}>{title}</h2>
       <div className="section-body">{children}</div>
     </section>
   );

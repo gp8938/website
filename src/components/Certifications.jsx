@@ -3,6 +3,9 @@ import './Certifications.css';
 
 /** Renders licenses & certifications as a compact list. */
 function Certifications({ certifications }) {
+  if (!certifications || certifications.length === 0) {
+    return null;
+  }
   return (
     <ul className="certs">
       {certifications.map((cert) => (
