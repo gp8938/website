@@ -7,7 +7,7 @@ const profile = {
   name: 'Geoff Poole',
 
   // One-line description of you, shown under your name.
-  tagline: 'Lead Enterprise Architect · Cloud & DevOps',
+  tagline: 'Principal Solution Architect · Cloud & DevOps',
 
   // Photo shown at the top. To use your own photo:
   //   1. Put your photo in the "public" folder (e.g. public/me.jpg)
@@ -17,7 +17,7 @@ const profile = {
 
   // A short paragraph about yourself (2–4 sentences).
   about:
-    'Lead Enterprise Architect at AT&T with 7+ years of experience across cloud platforms (Azure & AWS), infrastructure as code, and DevOps. I build enterprise-scale automation, identity, and security solutions — and I enjoy turning complex problems into repeatable, well-architected patterns.',
+    'Principal Solution Architect at AT&T with 7+ years of experience across cloud platforms (Azure & AWS), infrastructure as code, and DevOps. I build enterprise-scale automation, identity, and security solutions — and I enjoy turning complex problems into repeatable, well-architected patterns.',
 
   // Your skills — add or remove lines freely.
   skills: [
@@ -32,7 +32,7 @@ const profile = {
   // Your work experience — newest job first.
   experience: [
     {
-      role: 'Lead Enterprise Architect',
+      role: 'Principal Solution Architect',
       company: 'AT&T',
       period: 'Jun 2022 – Present',
       description:
